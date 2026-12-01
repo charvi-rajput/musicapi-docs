@@ -9,7 +9,7 @@ The Music API is documented using the **OpenAPI Specification (OAS)** — a stan
 
 ## Swagger UI
 
-You can access the Swagger UI [Here](https://charvi-rajput.github.io/musicapi)
+You can access the Swagger UI [Here](../api/api-explorer.md)
 
 This interactive documentation lets you:
 

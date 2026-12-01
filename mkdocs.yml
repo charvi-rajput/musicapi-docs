@@ -21,7 +21,7 @@ nav:
       - Authentication: api/authentication.md
       - Endpoints: api/endpoints.md
       - Errors & Status Codes: api/errors.md
-      - API Explorer: api-exp/api-explorer.md
+      - API Explorer: api/api-explorer.md
 
   - Use Cases:
       - Quickstart: use-cases/quickstart.md

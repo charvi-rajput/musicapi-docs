@@ -23,13 +23,13 @@ Track updates to the API and changes across different versions.
 
 ## Quick Start
 
-Ready to build? Start here: [Authentication Guide](getting-started/authentication.md)
+Ready to build? Start here: [Authentication Guide](api/authentication.md)
 
 ---
 
 ## Need Help?
 
-Have questions or issues? Contact our team at [support@muzicplayz.com](mailto:support@example.com)
+Have questions or issues? Contact our team at [support@muzicplayz.com](mailto:support@muzicplayz.com)
 
 ---
 
