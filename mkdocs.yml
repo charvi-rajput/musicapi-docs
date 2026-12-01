@@ -7,6 +7,9 @@ markdown_extensions:
   - pymdownx.highlight
   - pymdownx.superfences
 
+plugins:
+  - search
+  - swagger-ui-tag
 
 nav:
   - Home: index.md
@@ -28,4 +31,6 @@ nav:
 
   - Changelog:
       - API Version History: changelog/api-versions.md
+
+  - API Explorer: api-exp/api-explorer.md
 
