@@ -32,5 +32,3 @@ Ready to build? Start here: [Authentication Guide](api/authentication.md)
 Have questions or issues? Contact our team at [support@muzicplayz.com](mailto:support@muzicplayz.com)
 
 ---
-
-[Broken Link](broken-link.md)
