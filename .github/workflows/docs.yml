@@ -22,8 +22,8 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Install MkDocs and plugins
-        run: pip install mkdocs mkdocs-swagger-ui-tag
+      - name: Install MkDocs and plugins   
+        run: pip install mkdocs mkdocs-swagger-ui-tag pymdown-extensions
 
       - name: Build the docs (fail on any warning)
         run: mkdocs build --strict
