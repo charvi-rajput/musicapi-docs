@@ -13,7 +13,7 @@
       <script>
         // Current page data
         var mkdocs_page_name = "API Version History";
-        var mkdocs_page_input_path = "changelog\\api-versions.md";
+        var mkdocs_page_input_path = "changelog/api-versions.md";
         var mkdocs_page_url = null;
       </script>
     
@@ -156,9 +156,8 @@
 <li>
 <p><strong>Authentication</strong><br />
 Basic Authentication via -
-<div class="highlight"><pre><span></span><code>security:
-<span class="w">  </span>-<span class="w"> </span>basauth:<span class="w"> </span><span class="o">[]</span>
-</code></pre></div></p>
+<pre class="highlight"><code class="language-bash">security:
+  - basauth: []</code></pre></p>
 </li>
 <li>
 <p><strong>Rate Limiting/ Throttling</strong><br />
@@ -172,10 +171,9 @@ Number of Requests that this API can receive in a specific period are <em>none b
 <li>All endpoints follow RESTful principles</li>
 <li>Error responses follow a unified schema :</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;errormsg&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;This is an error msg&quot;</span>
-<span class="w">  </span><span class="p">}</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-json">  {
+    "errormsg": "This is an error msg"
+  }</code></pre>
 <h3 id="documentation-tools">Documentation &amp; Tools</h3>
 <ul>
 <li>Static documentation site available via MkDocs </li>
@@ -188,12 +186,11 @@ Number of Requests that this API can receive in a specific period are <em>none b
 </ul>
 <h3 id="versioning-policy">Versioning Policy</h3>
 <p>The Music API follows <em>Semantic Versioning :</em></p>
-<div class="highlight"><pre><span></span><code>MAJOR:<span class="w"> </span>Incompatible<span class="w"> </span>API<span class="w"> </span>changes
+<pre class="highlight"><code class="language-bash">MAJOR: Incompatible API changes
 
-MINOR:<span class="w"> </span>Backward-compatible<span class="w"> </span>feature<span class="w"> </span>additions
+MINOR: Backward-compatible feature additions
 
-PATCH:<span class="w"> </span>Backward-compatible<span class="w"> </span>bug<span class="w"> </span>fixes
-</code></pre></div>
+PATCH: Backward-compatible bug fixes</code></pre>
 <hr />
 <hr />
 <h2 id="version-110-new-features-release">Version 1.1.0 – New Features Release</h2>
@@ -212,9 +209,8 @@ PATCH:<span class="w"> </span>Backward-compatible<span class="w"> </span>bug<spa
 <li>
 <p><strong>Authentication</strong><br />
 Basic Authentication via -
-<div class="highlight"><pre><span></span><code>security:
-<span class="w">  </span>-<span class="w"> </span>basauth:<span class="w"> </span><span class="o">[]</span>
-</code></pre></div></p>
+<pre class="highlight"><code class="language-bash">security:
+  - basauth: []</code></pre></p>
 </li>
 <li>
 <p><strong>Rate Limiting/ Throttling</strong><br />
@@ -239,12 +235,11 @@ Number of Requests that this API can receive in a specific period are <em>none b
 </ul>
 <h3 id="versioning-policy_1">Versioning Policy</h3>
 <p>The Music API follows <em>Semantic Versioning :</em></p>
-<p><div class="highlight"><pre><span></span><code>MAJOR:<span class="w"> </span>Incompatible<span class="w"> </span>API<span class="w"> </span>changes
+<p><pre class="highlight"><code class="language-bash">MAJOR: Incompatible API changes
 
-MINOR:<span class="w"> </span>Backward-compatible<span class="w"> </span>feature<span class="w"> </span>additions
+MINOR: Backward-compatible feature additions
 
-PATCH:<span class="w"> </span>Backward-compatible<span class="w"> </span>bug<span class="w"> </span>fixes
-</code></pre></div>
+PATCH: Backward-compatible bug fixes</code></pre>
 Future versions will be listed below as they are released.</p>
               
             </div>

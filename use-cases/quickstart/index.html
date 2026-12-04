@@ -13,7 +13,7 @@
       <script>
         // Current page data
         var mkdocs_page_name = "Quickstart";
-        var mkdocs_page_input_path = "use-cases\\quickstart.md";
+        var mkdocs_page_input_path = "use-cases/quickstart.md";
         var mkdocs_page_url = null;
       </script>
     
@@ -124,21 +124,16 @@
 <li>HTTP client (like <code>curl</code>)</li>
 </ul>
 <h2 id="step-1-create-a-playlist">Step 1: Create a Playlist</h2>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://muzicplayz.com/v3/playlist<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;name&quot;: &quot;Chill Vibes&quot;, &quot;songIds&quot;: [22, 3, 11, 45, 54]}&#39;</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">curl -X POST https://muzicplayz.com/v3/playlist \
+  -d '{"name": "Chill Vibes", "songIds": [22, 3, 11, 45, 54]}'</code></pre>
 <h2 id="step-2-fetch-playlist-as-image">Step 2: Fetch Playlist as Image</h2>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>https://muzicplayz.com/v3/playlist/<span class="o">{</span>playlist-id<span class="o">}</span>/image<span class="w"> </span><span class="se">\</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">curl -X GET https://muzicplayz.com/v3/playlist/{playlist-id}/image \</code></pre>
 <h2 id="step-3-fetch-playlists">Step 3: Fetch Playlists</h2>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>https://muzicplayz.com/v3/playlists<span class="w"> </span><span class="se">\</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">curl -X GET https://muzicplayz.com/v3/playlists \</code></pre>
 <h2 id="step-4-fetch-specific-playlist">Step 4: Fetch Specific Playlist</h2>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>https://muzicplayz.com/v3/playlists/<span class="o">{</span>playlist-id<span class="o">}</span><span class="w"> </span><span class="se">\</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">curl -X GET https://muzicplayz.com/v3/playlists/{playlist-id} \</code></pre>
 <h2 id="step-5-delete-playlist">Step 5: Delete Playlist</h2>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span>https://muzicplayz.com/v3/playlists/<span class="o">{</span>playlist-id<span class="o">}</span><span class="w"> </span><span class="se">\</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">curl -X DELETE https://muzicplayz.com/v3/playlists/{playlist-id} \</code></pre>
               
             </div>
           </div><footer>

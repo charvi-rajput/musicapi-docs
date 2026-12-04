@@ -13,7 +13,7 @@
       <script>
         // Current page data
         var mkdocs_page_name = "Endpoints";
-        var mkdocs_page_input_path = "api\\endpoints.md";
+        var mkdocs_page_input_path = "api/endpoints.md";
         var mkdocs_page_url = null;
       </script>
     
@@ -231,8 +231,7 @@
 <h2 id="returns-the-playlists-get-playlists">Returns the playlists - GET Playlists</h2>
 <p>Gets all the song playlists of a user.</p>
 <h5 id="url"><strong>URL</strong></h5>
-<div class="highlight"><pre><span></span><code>GET<span class="w"> </span>https://api.muzicplayz.com/v3/playlist
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist</code></pre>
 <h5 id="query-parameters"><strong>Query Parameters</strong></h5>
 <table>
 <thead>
@@ -284,10 +283,9 @@
 </tbody>
 </table>
 <h5 id="sample-request"><strong>Sample Request</strong></h5>
-<div class="highlight"><pre><span></span><code>GET<span class="w"> </span>https://api.muzicplayz.com/v3/playlist?limit<span class="o">=</span><span class="m">10</span><span class="p">&amp;</span><span class="nv">offset</span><span class="o">=</span><span class="m">20</span><span class="p">&amp;</span><span class="nv">search</span><span class="o">=</span>jazz<span class="w"> </span>
-<span class="w">  </span>security:<span class="w"> </span>
-<span class="w">    </span>-<span class="w"> </span>basauth:<span class="w"> </span><span class="o">[]</span><span class="w"> </span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist?limit=10&amp;offset=20&amp;search=jazz 
+  security: 
+    - basauth: [] </code></pre>
 <h5 id="response"><strong>Response</strong></h5>
 <ul>
 <li>
@@ -362,27 +360,25 @@
 </tbody>
 </table>
 <h5 id="sample-response"><strong>Sample Response</strong></h5>
-<div class="highlight"><pre><span></span><code>[
+<pre class="highlight"><code>[
   {
-    &quot;id&quot;: 0,
-    &quot;name&quot;: &quot;string&quot;,
-    &quot;songs&quot;: [
+    "id": 0,
+    "name": "string",
+    "songs": [
       {
-        &quot;id&quot;: 0,
-        &quot;title&quot;: &quot;string&quot;,
-        &quot;artist&quot;: &quot;string&quot;
+        "id": 0,
+        "title": "string",
+        "artist": "string"
       }
     ]
   }
-]
-</code></pre></div>
+]</code></pre>
 <hr />
 <hr />
 <h2 id="creates-a-playlist-post-playlist">Creates a playlist - POST Playlist</h2>
 <p>Creates a song playlist.</p>
 <h5 id="url_1"><strong>URL</strong></h5>
-<div class="highlight"><pre><span></span><code>POST<span class="w"> </span>https://api.muzicplayz.com/v3/playlist
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">POST https://api.muzicplayz.com/v3/playlist</code></pre>
 <h5 id="headers_1"><strong>Headers</strong></h5>
 <table>
 <thead>
@@ -434,16 +430,15 @@
 </tbody>
 </table>
 <h5 id="sample-request_1"><strong>Sample Request</strong></h5>
-<div class="highlight"><pre><span></span><code>POST<span class="w"> </span>https://api.muzicplayz.com/v3/playlist
-<span class="w">  </span>security:<span class="w"> </span>
-<span class="w">    </span>-<span class="w"> </span>basauth:<span class="w"> </span><span class="o">[]</span>
-<span class="w">  </span>requestBody:
-<span class="w">    </span>required:<span class="w"> </span><span class="nb">true</span>
-<span class="w">    </span>content:
-<span class="w">      </span>application/json:
-<span class="w">      </span>schema:
-<span class="w">        </span><span class="nv">$ref</span>:<span class="w"> </span><span class="s2">&quot;#/components/schemas/newPlaylist&quot;</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">POST https://api.muzicplayz.com/v3/playlist
+  security: 
+    - basauth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+      schema:
+        $ref: "#/components/schemas/newPlaylist"</code></pre>
 <h5 id="response_1"><strong>Response</strong></h5>
 <ul>
 <li>
@@ -518,25 +513,23 @@
 </tbody>
 </table>
 <h5 id="sample-response_1"><strong>Sample Response</strong></h5>
-<div class="highlight"><pre><span></span><code><span class="o">{</span>
-<span class="w">  </span><span class="s2">&quot;id&quot;</span>:<span class="w"> </span><span class="m">0</span>,
-<span class="w">  </span><span class="s2">&quot;name&quot;</span>:<span class="w"> </span><span class="s2">&quot;string&quot;</span>,
-<span class="w">  </span><span class="s2">&quot;songs&quot;</span>:<span class="w"> </span><span class="o">[</span>
-<span class="w">    </span><span class="o">{</span>
-<span class="w">      </span><span class="s2">&quot;id&quot;</span>:<span class="w"> </span><span class="m">0</span>,
-<span class="w">      </span><span class="s2">&quot;title&quot;</span>:<span class="w"> </span><span class="s2">&quot;string&quot;</span>,
-<span class="w">      </span><span class="s2">&quot;artist&quot;</span>:<span class="w"> </span><span class="s2">&quot;string&quot;</span>
-<span class="w">    </span><span class="o">}</span>
-<span class="w">  </span><span class="o">]</span>
-<span class="o">}</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">{
+  "id": 0,
+  "name": "string",
+  "songs": [
+    {
+      "id": 0,
+      "title": "string",
+      "artist": "string"
+    }
+  ]
+}</code></pre>
 <hr />
 <hr />
 <h2 id="returns-a-specific-playlist-get-specific-playlist">Returns a specific playlist - GET Specific Playlist</h2>
 <p>Gets a specific song playlist.</p>
 <h5 id="url_2"><strong>URL</strong></h5>
-<div class="highlight"><pre><span></span><code>GET<span class="w"> </span>https://api.muzicplayz.com/v3/playlist/<span class="o">{</span>playlist-id<span class="o">}</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist/{playlist-id}</code></pre>
 <h5 id="path-parameters"><strong>Path Parameters</strong></h5>
 <table>
 <thead>
@@ -576,16 +569,15 @@
 </tbody>
 </table>
 <h5 id="sample-request_2"><strong>Sample Request</strong></h5>
-<div class="highlight"><pre><span></span><code>GET<span class="w"> </span>https://api.muzicplayz.com/v3/playlist/<span class="o">{</span>playlist-id<span class="o">}</span>
-<span class="w">  </span>security:
-<span class="w">    </span>-<span class="w"> </span>basauth:<span class="w"> </span><span class="o">[]</span>
-<span class="w">  </span>parameters:
-<span class="w">    </span>-<span class="w"> </span>name:<span class="w"> </span>playlist-id
-<span class="w">      </span><span class="k">in</span>:<span class="w"> </span>path
-<span class="w">      </span>required:<span class="w"> </span><span class="nb">true</span>
-<span class="w">      </span>schema:
-<span class="w">        </span>type:<span class="w"> </span>string<span class="w"> </span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist/{playlist-id}
+  security:
+    - basauth: []
+  parameters:
+    - name: playlist-id
+      in: path
+      required: true
+      schema:
+        type: string </code></pre>
 <h5 id="response_2"><strong>Response</strong></h5>
 <ul>
 <li>
@@ -660,27 +652,25 @@
 </tbody>
 </table>
 <h5 id="sample-response_2"><strong>Sample Response</strong></h5>
-<div class="highlight"><pre><span></span><code>[
+<pre class="highlight"><code>[
   {
-    &quot;id&quot;: 0,
-    &quot;name&quot;: &quot;string&quot;,
-    &quot;songs&quot;: [
+    "id": 0,
+    "name": "string",
+    "songs": [
       {
-        &quot;id&quot;: 0,
-        &quot;title&quot;: &quot;string&quot;,
-        &quot;artist&quot;: &quot;string&quot;
+        "id": 0,
+        "title": "string",
+        "artist": "string"
       }
     ]
   }
-]
-</code></pre></div>
+]</code></pre>
 <hr />
 <hr />
 <h2 id="deletes-a-specific-playlist-delete-specific-playlist">Deletes a specific playlist - DELETE Specific Playlist</h2>
 <p>Deletes a specific song playlist.</p>
 <h5 id="url_3"><strong>URL</strong></h5>
-<div class="highlight"><pre><span></span><code>DELETE<span class="w"> </span>https://api.muzicplayz.com/v3/playlist/<span class="o">{</span>playlist-id<span class="o">}</span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">DELETE https://api.muzicplayz.com/v3/playlist/{playlist-id}</code></pre>
 <h5 id="path-parameters_1"><strong>Path Parameters</strong></h5>
 <table>
 <thead>
@@ -720,16 +710,15 @@
 </tbody>
 </table>
 <h5 id="sample-request_3"><strong>Sample Request</strong></h5>
-<div class="highlight"><pre><span></span><code>DELETE<span class="w"> </span>https://api.muzicplayz.com/v3/playlist/<span class="o">{</span>playlist-id<span class="o">}</span>
-<span class="w">  </span>security:
-<span class="w">    </span>-<span class="w"> </span>basauth:<span class="w"> </span><span class="o">[]</span>
-<span class="w">  </span>parameters:
-<span class="w">    </span>-<span class="w"> </span>name:<span class="w"> </span>playlist-id
-<span class="w">      </span><span class="k">in</span>:<span class="w"> </span>path
-<span class="w">      </span>required:<span class="w"> </span><span class="nb">true</span>
-<span class="w">      </span>schema:
-<span class="w">        </span>type:<span class="w"> </span>string<span class="w"> </span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">DELETE https://api.muzicplayz.com/v3/playlist/{playlist-id}
+  security:
+    - basauth: []
+  parameters:
+    - name: playlist-id
+      in: path
+      required: true
+      schema:
+        type: string </code></pre>
 <h5 id="response_3"><strong>Response</strong></h5>
 <ul>
 <li>
@@ -791,21 +780,19 @@
 </tbody>
 </table>
 <h5 id="sample-response_3"><strong>Sample Response</strong></h5>
-<div class="highlight"><pre><span></span><code>{
-  &quot;errormsg&quot;: &quot;string&quot;,
-  &quot;logdata&quot;: {
-    &quot;entry&quot;: 0,
-    &quot;date&quot;: 0
+<pre class="highlight"><code>{
+  "errormsg": "string",
+  "logdata": {
+    "entry": 0,
+    "date": 0
   }
-}
-</code></pre></div>
+}</code></pre>
 <hr />
 <hr />
 <h2 id="returns-a-specific-playlist-as-image-get-specific-playlist-as-image">Returns a specific playlist as Image - GET Specific Playlist as Image</h2>
 <p>Gets a specific song playlist as an image.</p>
 <h5 id="url_4"><strong>URL</strong></h5>
-<div class="highlight"><pre><span></span><code>GET<span class="w"> </span>https://api.muzicplayz.com/v3/playlist/<span class="o">{</span>playlist-id<span class="o">}</span>/image
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist/{playlist-id}/image</code></pre>
 <h5 id="path-parameters_2"><strong>Path Parameters</strong></h5>
 <table>
 <thead>
@@ -845,19 +832,17 @@
 </tbody>
 </table>
 <h5 id="sample-request_4"><strong>Sample Request</strong></h5>
-<div class="highlight"><pre><span></span><code>GET<span class="w"> </span>https://api.muzicplayz.com/v3/playlist/<span class="o">{</span>playlist-id<span class="o">}</span>/image
-<span class="w">  </span>security:
-<span class="w">    </span>-<span class="w"> </span>basauth:<span class="w"> </span><span class="o">[]</span>
-<span class="w">  </span>parameters:
-<span class="w">    </span>-<span class="w"> </span>name:<span class="w"> </span>playlist-id
-<span class="w">      </span><span class="k">in</span>:<span class="w"> </span>path
-<span class="w">      </span>required:<span class="w"> </span><span class="nb">true</span>
-<span class="w">      </span>schema:
-<span class="w">        </span>type:<span class="w"> </span>string<span class="w"> </span>
-</code></pre></div>
+<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist/{playlist-id}/image
+  security:
+    - basauth: []
+  parameters:
+    - name: playlist-id
+      in: path
+      required: true
+      schema:
+        type: string </code></pre>
 <h5 id="sample-response_4"><strong>Sample Response</strong></h5>
-<div class="highlight"><pre><span></span><code>string
-</code></pre></div>
+<pre class="highlight"><code>string</code></pre>
               
             </div>
           </div><footer>
