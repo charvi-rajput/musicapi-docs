@@ -75,6 +75,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/playlistwithsongs"
+        429:
+          description: Rate limit exceeded
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
 
   /playlist/{playlist-id}:
     get:
@@ -97,6 +104,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/playlistwithsongs"
+        429:
+          description: Rate limit exceeded
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
 
     delete:
       operationId: deleteplaylist
@@ -120,6 +134,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/error"
+        429:
+          description: Rate limit exceeded
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
 
   /playlist/{playlist-id}/image:
     get:
@@ -147,6 +168,13 @@ paths:
               schema:
                 type: string
                 format: binary
+        429:
+          description: Rate limit exceeded
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
 
 components:
   schemas:
