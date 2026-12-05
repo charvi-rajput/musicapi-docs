@@ -20,6 +20,7 @@ nav:
   - API Reference:
       - Authentication: api/authentication.md
       - Endpoints: api/endpoints.md
+      - Rate Limits: api/rate-limits.md
       - Errors & Status Codes: api/errors.md
       - API Explorer: api/api-explorer.md
 
