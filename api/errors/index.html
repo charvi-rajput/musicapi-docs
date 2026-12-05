@@ -56,6 +56,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../endpoints/">Endpoints</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rate-limits/">Rate Limits</a>
+                  </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Errors & Status Codes</a>
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#success-responses">Success Responses</a>
@@ -63,6 +65,8 @@
     <li class="toctree-l2"><a class="reference internal" href="#error-responses">Error Responses</a>
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#example-error">Example Error</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#example-error_1">Example Error</a>
     </li>
         </ul>
     </li>
@@ -135,6 +139,7 @@
 <table>
 <thead>
 <tr>
+<th>S.No</th>
 <th>Code</th>
 <th>Description</th>
 <th>Comments</th>
@@ -142,6 +147,7 @@
 </thead>
 <tbody>
 <tr>
+<td>1.</td>
 <td>401</td>
 <td>Unauthorised</td>
 <td>Already Deleted for Delete operation</td>
@@ -152,11 +158,32 @@
 <pre class="highlight"><code class="language-json">{
   "errormsg": "This playlist is already deleted."
 }</code></pre>
+<table>
+<thead>
+<tr>
+<th>S.No</th>
+<th>Code</th>
+<th>Description</th>
+<th>Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.</td>
+<td>429 Too Many Request</td>
+<td>Your API key sent more requests than its limit allows in the current time window.</td>
+<td>Already Deleted for Delete operation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example-error_1">Example Error</h3>
+<pre class="highlight"><code class="language-json">{ "error": "rate_limit_exceeded", "message": "Too many requests. Retry after 30 seconds.", "retry_after": 30 
+}</code></pre>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../endpoints/" class="btn btn-neutral float-left" title="Endpoints"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../rate-limits/" class="btn btn-neutral float-left" title="Rate Limits"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../api-explorer/" class="btn btn-neutral float-right" title="API Explorer">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
@@ -180,7 +207,7 @@
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="../endpoints/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../rate-limits/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
       <span><a href="../api-explorer/" style="color: #fcfcfc">Next &raquo;</a></span>
