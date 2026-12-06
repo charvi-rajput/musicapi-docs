@@ -1,37 +1,61 @@
 # Errors & Status Codes
 
-The Music API uses standard HTTP status codes to indicate success or failure.
+The Music API uses standard HTTP status codes to show whether a request worked.
 
-## Success Responses
+## Success responses
 
-| Code | Description             | Comments                              |
-|------|-------------------------| ------------------------------------- |
-| 200  | OK                      |Successful Response for all operations | 
+| Code | Description | Comments |
+| --- | --- | --- |
+| 200 | OK | The request worked. Successful response for all operations. |
+
+## Error responses
+
+| Code | Description | Comments |
+| --- | --- | --- |
+| 401 | Unauthorized | Your credentials are missing or invalid. |
+| 404 | Not Found | The playlist does not exist or is already deleted. |
+| 429 | Too Many Requests | Your account sent more requests than the limit allows. Wait the number of seconds in the `Retry-After` header, then retry. See [Rate limits](rate-limits.md). |
+
+## Error response format
+
+Every error returns JSON with these fields.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `errormsg` | string | A message that describes the error. |
 
 
-## Error Responses
+### Example: 401 Unauthorized
 
-| S.No | Code | Description             | Comments                             |
-|------|------|-------------------------| -------------------------------------|
-| 1.   | 401  | Unauthorised            | Already Deleted for Delete operation |
+```json
+{ 
+"errormsg": "Missing or invalid credentials" 
+}
+```
 
 
-### Example Error
+### Example: 404 Not Found
+
+```json
+{ 
+"errormsg": "Playlist not found." 
+}
+```
+
+### Example: 429 Too Many Requests
+
+```http
+HTTP/1.1 429 Too Many Requests
+Retry-After: 30
+```
 
 ```json
 {
-  "errormsg": "This playlist is already deleted."
+  "errormsg": "Too many requests. Retry after 30 seconds."
 }
 ```
 
+## Related
 
-| S.No | Code | Description             | Comments                             |
-|------|------|-------------------------| -------------------------------------|
-| 2.   | 429 Too Many Request  | Your API key sent more requests than its limit allows in the current time window.            | Already Deleted for Delete operation |
-
-### Example Error
-
-```json
-{ "error": "rate_limit_exceeded", "message": "Too many requests. Retry after 30 seconds.", "retry_after": 30 
-}
-```
+- [Rate limits](rate-limits.md)
+- [Authentication](authentication.md)

@@ -1,6 +1,6 @@
 # Rate limits
 
-The Music API limits how many requests one API key can send in a set time. Limits keep the API fast and fair for every developer. When you go over a limit, the API returns `429 Too Many Requests` until the time window resets.
+The Music API limits how many requests one account can send in a set time. Limits keep the API fast and fair for every developer. When you go over a limit, the API returns `429 Too Many Requests` until the time window resets.
 
 > **Note:** The Music API is a sample project. The limits below are example values.
 
@@ -11,11 +11,11 @@ The Music API limits how many requests one API key can send in a set time. Limit
 | Read | `GET` | 100 requests | 1 minute |
 | Write | `POST`, `DELETE` | 30 requests | 1 minute |
 
-Limits apply to each API key, not to each IP address or each endpoint.
+Limits apply to each account, not to each IP address or each endpoint.
 
 ## Rate limit headers
 
-Every response includes headers that show where you stand. Keep a check on them to avoid hitting the limit.
+Every 200 and 429 response includes headers that show where you stand. Check them to avoid hitting the limit.
 
 | Header | Meaning | Example |
 | --- | --- | --- |
@@ -29,8 +29,8 @@ Every response includes headers that show where you stand. Keep a check on them 
 Send a request after your limit is used up, and the API returns a `429` response.
 
 ```bash
-curl -i -X GET "https://api.muzicplayz.com/v3/playlist?limit=10" \
-  -H "Authorization: basauth[]" \
+curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist?limit=10" \
   -H "Accept: application/json"
 ```
 
@@ -43,9 +43,7 @@ X-RateLimit-Remaining: 0
 X-RateLimit-Reset: 1767600030
 
 {
-  "error": "rate_limit_exceeded",
-  "message": "Too many requests. Retry after 30 seconds.",
-  "retry_after": 30
+  "errormsg": "Too many requests. Retry after 30 seconds."
 }
 ```
 
@@ -53,7 +51,7 @@ This response means: you may send 100 read requests per minute, you have used al
 
 ## What to do when you get a 429
 
-1. Stop sending requests with that API key.
+1. Stop sending requests with that account.
 2. Read the `Retry-After` header and wait that many seconds.
 3. Send the request again.
 4. If you get another `429`, wait longer each time. This is called backoff.
@@ -70,7 +68,7 @@ If `Retry-After` is present, always use its value instead of this table.
 
 ## Stay under the limit
 
-- Cache responses that rarely change, such as a song's details.
+- Cache responses that rarely change, such as a playlist's details.
 - Check `X-RateLimit-Remaining` and slow down before it reaches 0.
 - Spread requests over the time window instead of sending them all at once.
 - Do not retry in a tight loop. It uses up your limit faster.
