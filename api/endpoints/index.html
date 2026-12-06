@@ -56,29 +56,27 @@
                   </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Endpoints</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#data-objects">Data objects</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#playlist-object">Playlist object</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#song-object">Song object</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#error-object">Error object</a>
+    </li>
+        </ul>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#returns-the-playlists-get-playlists">Returns the playlists - GET Playlists</a>
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#url">URL</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#query-parameters">Query Parameters</a>
+    <li class="toctree-l3"><a class="reference internal" href="#query-parameters">Query parameters</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#headers">Headers</a>
+    <li class="toctree-l3"><a class="reference internal" href="#pagination">Pagination</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#sample-request">Sample Request</a>
+    <li class="toctree-l3"><a class="reference internal" href="#sample-request">Sample request</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#response">Response</a>
-        <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#details-of-the-playlist-with-songs">Details of the playlist with songs.</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#componentsschemasplaylistwithsongs">/components/schemas/playlistwithsongs</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#details-of-related-to-the-songs-in-the-playlist">Details of related to the songs in the playlist.</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#componentsschemassong">/components/schemas/song</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#sample-response">Sample Response</a>
     </li>
         </ul>
     </li>
@@ -86,31 +84,11 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#url_1">URL</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#headers_1">Headers</a>
+    <li class="toctree-l3"><a class="reference internal" href="#request-body">Request body</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#request-body">Request Body</a>
-        <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#details-of-the-new-song-playlist">Details of the new song playlist</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#componentsschemasnewplaylist">/components/schemas/newPlaylist</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#sample-request_1">Sample Request</a>
+    <li class="toctree-l3"><a class="reference internal" href="#sample-request_1">Sample request</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#response_1">Response</a>
-        <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#details-of-the-playlist-with-songs_1">Details of the playlist with songs.</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#componentsschemasplaylistwithsongs_1">/components/schemas/playlistwithsongs</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#details-of-related-to-the-songs-in-the-playlist_1">Details of related to the songs in the playlist.</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#componentsschemassong_1">/components/schemas/song</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#sample-response_1">Sample Response</a>
     </li>
         </ul>
     </li>
@@ -118,25 +96,11 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#url_2">URL</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#path-parameters">Path Parameters</a>
+    <li class="toctree-l3"><a class="reference internal" href="#path-parameters">Path parameters</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#headers_2">Headers</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#sample-request_2">Sample Request</a>
+    <li class="toctree-l3"><a class="reference internal" href="#sample-request_2">Sample request</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#response_2">Response</a>
-        <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#details-of-the-playlist-with-songs_2">Details of the playlist with songs.</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#componentsschemasplaylistwithsongs_2">/components/schemas/playlistwithsongs</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#details-of-related-to-the-songs-in-the-playlist_2">Details of related to the songs in the playlist.</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#componentsschemassong_2">/components/schemas/song</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#sample-response_2">Sample Response</a>
     </li>
         </ul>
     </li>
@@ -144,23 +108,11 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#url_3">URL</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#path-parameters_1">Path Parameters</a>
+    <li class="toctree-l3"><a class="reference internal" href="#path-parameters_1">Path parameters</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#headers_3">Headers</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#sample-request_3">Sample Request</a>
+    <li class="toctree-l3"><a class="reference internal" href="#sample-request_3">Sample request</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#response_3">Response</a>
-        <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#details-of-the-error-message-in-response">Details of the error message in response.</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#componentsschemaserror">/components/schemas/error</a>
-    </li>
-    <li class="toctree-l4"><a class="reference internal" href="#details-of-logdata">Details of logdata.</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#sample-response_3">Sample Response</a>
     </li>
         </ul>
     </li>
@@ -168,13 +120,11 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#url_4">URL</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#path-parameters_2">Path Parameters</a>
+    <li class="toctree-l3"><a class="reference internal" href="#path-parameters_2">Path parameters</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#headers_4">Headers</a>
+    <li class="toctree-l3"><a class="reference internal" href="#sample-request_4">Sample request</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#sample-request_4">Sample Request</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#sample-response_4">Sample Response</a>
+    <li class="toctree-l3"><a class="reference internal" href="#response_4">Response</a>
     </li>
         </ul>
     </li>
@@ -229,184 +179,171 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="api-endpoints">API Endpoints</h1>
-<p>The following endpoints allow you to Get, Create &amp; Delete your Playlists via the Music API.</p>
+<p>The following endpoints allow you to get, create and delete your playlists via the Music API.</p>
+<p><strong>Base URL:</strong> <code>https://api.muzicplayz.com/v3</code></p>
+<p>Every request needs HTTP Basic authentication over <code>https</code>. See <a href="../authentication/">Authentication</a>. In the examples, <code>-u YOUR_USERNAME:YOUR_PASSWORD</code> makes curl send the <code>Authorization: Basic ...</code> header for you. Run the examples in a Unix-style shell. In Windows PowerShell, use <code>curl.exe</code> instead of <code>curl</code>.</p>
+<p>Any endpoint can return <code>401</code>, <code>404</code> or <code>429</code>. See <a href="../errors/">Errors &amp; status codes</a> and <a href="../rate-limits/">Rate limits</a>.</p>
+<h2 id="data-objects">Data objects</h2>
+<h3 id="playlist-object">Playlist object</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>ID of the playlist</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>Name of the playlist</td>
+</tr>
+<tr>
+<td><code>songs</code></td>
+<td>array</td>
+<td>Songs in the playlist. See <a href="#song-object">Song object</a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="song-object">Song object</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td>ID of the song</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>string</td>
+<td>Title of the song</td>
+</tr>
+<tr>
+<td><code>artist</code></td>
+<td>string</td>
+<td>Name of the artist</td>
+</tr>
+</tbody>
+</table>
+<h3 id="error-object">Error object</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>errormsg</code></td>
+<td>string</td>
+<td>A message that describes the error</td>
+</tr>
+<tr>
+<td><code>logdata</code></td>
+<td>object</td>
+<td>Log details for the error. Not every error includes it.</td>
+</tr>
+<tr>
+<td><code>logdata.entry</code></td>
+<td>integer</td>
+<td>The log entry number</td>
+</tr>
+<tr>
+<td><code>logdata.date</code></td>
+<td>integer</td>
+<td>The date of the log entry</td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="returns-the-playlists-get-playlists">Returns the playlists - GET Playlists</h2>
-<p>Gets all the song playlists of a user.</p>
-<h5 id="url"><strong>URL</strong></h5>
-<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist</code></pre>
-<h5 id="query-parameters"><strong>Query Parameters</strong></h5>
+<p>Gets all the playlists of a user.</p>
+<h3 id="url">URL</h3>
+<pre class="highlight"><code class="language-text">GET https://api.muzicplayz.com/v3/playlist</code></pre>
+<h3 id="query-parameters">Query parameters</h3>
 <table>
 <thead>
 <tr>
 <th>Parameter</th>
 <th>Description</th>
 <th>Type</th>
+<th>Default</th>
 <th style="text-align: center;">Required</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>limit</code></td>
-<td>Number of playlists to return</td>
+<td>Maximum number of playlists to return. The maximum is 100.</td>
 <td>integer</td>
+<td>20</td>
 <td style="text-align: center;">No</td>
 </tr>
 <tr>
 <td><code>offset</code></td>
-<td>Index of the first playlist to return (e.g., <code>0</code> = start at beginning, <code>10</code> = skip first 10)</td>
+<td>Number of playlists to skip. Use it with <code>limit</code> to get the next page.</td>
 <td>integer</td>
+<td>0</td>
 <td style="text-align: center;">No</td>
 </tr>
 <tr>
 <td><code>search</code></td>
-<td>Filter/Search for playlists matching a specific keyword or type of song</td>
+<td>Returns only playlists whose name contains this text.</td>
 <td>string</td>
+<td>None</td>
 <td style="text-align: center;">No</td>
 </tr>
 </tbody>
 </table>
-<h5 id="headers"><strong>Headers</strong></h5>
-<table>
-<thead>
-<tr>
-<th>Header Name</th>
-<th>Description</th>
-<th>Value</th>
-<th style="text-align: center;">Required</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>security</code></td>
-<td>Basic Authorization</td>
-<td></td>
-<td style="text-align: center;">Yes</td>
-</tr>
-</tbody>
-</table>
-<h5 id="sample-request"><strong>Sample Request</strong></h5>
-<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist?limit=10&amp;offset=20&amp;search=jazz 
-  security: 
-    - basauth: [] </code></pre>
-<h5 id="response"><strong>Response</strong></h5>
-<ul>
-<li>
-<h6 id="details-of-the-playlist-with-songs">Details of the playlist with songs.</h6>
-</li>
-</ul>
-<h6 id="componentsschemasplaylistwithsongs"><code>/components/schemas/playlistwithsongs</code></h6>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>Description</th>
-<th>Type</th>
-<th style="text-align: center;">Comments</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>id</code></td>
-<td>Id of the playlist</td>
-<td>integer</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td>Name of the playlist</td>
-<td>string</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>songs</code></td>
-<td>Array of song details</td>
-<td>array</td>
-<td style="text-align: center;"><a href="#componentsschemassong">Check song details</a></td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>
-<h6 id="details-of-related-to-the-songs-in-the-playlist">Details of related to the songs in the playlist.</h6>
-</li>
-</ul>
-<h6 id="componentsschemassong"><code>/components/schemas/song</code></h6>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>Description</th>
-<th>Type</th>
-<th style="text-align: center;">Comments</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>id</code></td>
-<td>Id of the song</td>
-<td>integer</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>title</code></td>
-<td>Name of the song</td>
-<td>string</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>artist</code></td>
-<td>Name of the song</td>
-<td>string</td>
-<td style="text-align: center;"></td>
-</tr>
-</tbody>
-</table>
-<h5 id="sample-response"><strong>Sample Response</strong></h5>
-<pre class="highlight"><code>[
+<h3 id="pagination">Pagination</h3>
+<p>This endpoint returns playlists in pages. Use <code>limit</code> and <code>offset</code> to move through them.</p>
+<p>To get a page, use this formula:</p>
+<p><code>offset = (page number - 1) x limit</code></p>
+<p>For the third page with 20 playlists per page, the offset is 40:</p>
+<pre class="highlight"><code class="language-bash">curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist?limit=20&amp;offset=40" \
+  -H "Accept: application/json"</code></pre>
+<p>The response is an array with no total count. If it contains fewer playlists than your <code>limit</code>, or is an empty array, you have reached the last page.</p>
+<h3 id="sample-request">Sample request</h3>
+<pre class="highlight"><code class="language-bash">curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist?limit=10&amp;offset=20&amp;search=jazz" \
+  -H "Accept: application/json"</code></pre>
+<h3 id="response">Response</h3>
+<p><code>200 OK</code> returns an array of <a href="#playlist-object">Playlist objects</a>.</p>
+<pre class="highlight"><code class="language-json">[
   {
-    "id": 0,
-    "name": "string",
+    "id": 12,
+    "name": "Morning Jazz",
     "songs": [
       {
-        "id": 0,
-        "title": "string",
-        "artist": "string"
+        "id": 301,
+        "title": "Sample Song",
+        "artist": "Sample Artist"
       }
     ]
   }
 ]</code></pre>
 <hr />
-<hr />
 <h2 id="creates-a-playlist-post-playlist">Creates a playlist - POST Playlist</h2>
-<p>Creates a song playlist.</p>
-<h5 id="url_1"><strong>URL</strong></h5>
-<pre class="highlight"><code class="language-bash">POST https://api.muzicplayz.com/v3/playlist</code></pre>
-<h5 id="headers_1"><strong>Headers</strong></h5>
-<table>
-<thead>
-<tr>
-<th>Header Name</th>
-<th>Description</th>
-<th>Value</th>
-<th style="text-align: center;">Required</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>security</code></td>
-<td>Basic Authorization</td>
-<td></td>
-<td style="text-align: center;">Yes</td>
-</tr>
-</tbody>
-</table>
-<h5 id="request-body"><strong>Request Body</strong></h5>
-<ul>
-<li>
-<h6 id="details-of-the-new-song-playlist">Details of the new song playlist</h6>
-</li>
-</ul>
-<h6 id="componentsschemasnewplaylist"><code>/components/schemas/newPlaylist</code></h6>
+<p>Creates a playlist.</p>
+<h3 id="url_1">URL</h3>
+<pre class="highlight"><code class="language-text">POST https://api.muzicplayz.com/v3/playlist</code></pre>
+<h3 id="request-body">Request body</h3>
 <table>
 <thead>
 <tr>
@@ -425,114 +362,43 @@
 </tr>
 <tr>
 <td><code>songIds</code></td>
-<td>Array of song Ids</td>
-<td>array</td>
+<td>IDs of the songs to add</td>
+<td>array of integers</td>
 <td style="text-align: center;">Yes</td>
 </tr>
 </tbody>
 </table>
-<h5 id="sample-request_1"><strong>Sample Request</strong></h5>
-<pre class="highlight"><code class="language-bash">POST https://api.muzicplayz.com/v3/playlist
-  security: 
-    - basauth: []
-  requestBody:
-    required: true
-    content:
-      application/json:
-      schema:
-        $ref: "#/components/schemas/newPlaylist"</code></pre>
-<h5 id="response_1"><strong>Response</strong></h5>
-<ul>
-<li>
-<h6 id="details-of-the-playlist-with-songs_1">Details of the playlist with songs.</h6>
-</li>
-</ul>
-<h6 id="componentsschemasplaylistwithsongs_1"><code>/components/schemas/playlistwithsongs</code></h6>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>Description</th>
-<th>Type</th>
-<th style="text-align: center;">Comments</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>id</code></td>
-<td>Id of the playlist</td>
-<td>integer</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td>Name of the playlist</td>
-<td>string</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>songs</code></td>
-<td>Array of song details</td>
-<td>array</td>
-<td style="text-align: center;"><a href="#componentsschemassong">Check song details</a></td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>
-<h6 id="details-of-related-to-the-songs-in-the-playlist_1">Details of related to the songs in the playlist.</h6>
-</li>
-</ul>
-<h6 id="componentsschemassong_1"><code>/components/schemas/song</code></h6>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>Description</th>
-<th>Type</th>
-<th style="text-align: center;">Comments</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>id</code></td>
-<td>Id of the song</td>
-<td>integer</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>title</code></td>
-<td>Name of the song</td>
-<td>string</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>artist</code></td>
-<td>Name of the song</td>
-<td>string</td>
-<td style="text-align: center;"></td>
-</tr>
-</tbody>
-</table>
-<h5 id="sample-response_1"><strong>Sample Response</strong></h5>
-<pre class="highlight"><code class="language-bash">{
-  "id": 0,
-  "name": "string",
+<h3 id="sample-request_1">Sample request</h3>
+<pre class="highlight"><code class="language-bash">curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  -X POST "https://api.muzicplayz.com/v3/playlist" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{"name": "Morning Jazz", "songIds": [301, 302]}'</code></pre>
+<p><code>Content-Type: application/json</code> tells the API the body is JSON.</p>
+<h3 id="response_1">Response</h3>
+<p><code>200 OK</code> returns the new <a href="#playlist-object">Playlist object</a>.</p>
+<pre class="highlight"><code class="language-json">{
+  "id": 13,
+  "name": "Morning Jazz",
   "songs": [
     {
-      "id": 0,
-      "title": "string",
-      "artist": "string"
+      "id": 301,
+      "title": "Sample Song",
+      "artist": "Sample Artist"
+    },
+    {
+      "id": 302,
+      "title": "Another Sample Song",
+      "artist": "Sample Artist"
     }
   ]
 }</code></pre>
 <hr />
-<hr />
 <h2 id="returns-a-specific-playlist-get-specific-playlist">Returns a specific playlist - GET Specific Playlist</h2>
-<p>Gets a specific song playlist.</p>
-<h5 id="url_2"><strong>URL</strong></h5>
-<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist/{playlist-id}</code></pre>
-<h5 id="path-parameters"><strong>Path Parameters</strong></h5>
+<p>Gets a specific playlist.</p>
+<h3 id="url_2">URL</h3>
+<pre class="highlight"><code class="language-text">GET https://api.muzicplayz.com/v3/playlist/{playlist-id}</code></pre>
+<h3 id="path-parameters">Path parameters</h3>
 <table>
 <thead>
 <tr>
@@ -545,135 +411,36 @@
 <tbody>
 <tr>
 <td><code>playlist-id</code></td>
-<td>Id of the playlist to return</td>
+<td>ID of the playlist to return</td>
 <td>integer</td>
 <td style="text-align: center;">Yes</td>
 </tr>
 </tbody>
 </table>
-<h5 id="headers_2"><strong>Headers</strong></h5>
-<table>
-<thead>
-<tr>
-<th>Header Name</th>
-<th>Description</th>
-<th>Value</th>
-<th style="text-align: center;">Required</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>security</code></td>
-<td>Basic Authorization</td>
-<td></td>
-<td style="text-align: center;">Yes</td>
-</tr>
-</tbody>
-</table>
-<h5 id="sample-request_2"><strong>Sample Request</strong></h5>
-<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist/{playlist-id}
-  security:
-    - basauth: []
-  parameters:
-    - name: playlist-id
-      in: path
-      required: true
-      schema:
-        type: string </code></pre>
-<h5 id="response_2"><strong>Response</strong></h5>
-<ul>
-<li>
-<h6 id="details-of-the-playlist-with-songs_2">Details of the playlist with songs.</h6>
-</li>
-</ul>
-<h6 id="componentsschemasplaylistwithsongs_2"><code>/components/schemas/playlistwithsongs</code></h6>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>Description</th>
-<th>Type</th>
-<th style="text-align: center;">Comments</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>id</code></td>
-<td>Id of the playlist</td>
-<td>integer</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td>Name of the playlist</td>
-<td>string</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>songs</code></td>
-<td>Array of song details</td>
-<td>array</td>
-<td style="text-align: center;"><a href="#componentsschemassong">Check song details</a></td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>
-<h6 id="details-of-related-to-the-songs-in-the-playlist_2">Details of related to the songs in the playlist.</h6>
-</li>
-</ul>
-<h6 id="componentsschemassong_2"><code>/components/schemas/song</code></h6>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>Description</th>
-<th>Type</th>
-<th style="text-align: center;">Comments</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>id</code></td>
-<td>Id of the song</td>
-<td>integer</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>title</code></td>
-<td>Name of the song</td>
-<td>string</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>artist</code></td>
-<td>Name of the song</td>
-<td>string</td>
-<td style="text-align: center;"></td>
-</tr>
-</tbody>
-</table>
-<h5 id="sample-response_2"><strong>Sample Response</strong></h5>
-<pre class="highlight"><code>[
-  {
-    "id": 0,
-    "name": "string",
-    "songs": [
-      {
-        "id": 0,
-        "title": "string",
-        "artist": "string"
-      }
-    ]
-  }
-]</code></pre>
-<hr />
+<h3 id="sample-request_2">Sample request</h3>
+<pre class="highlight"><code class="language-bash">curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist/12" \
+  -H "Accept: application/json"</code></pre>
+<h3 id="response_2">Response</h3>
+<p><code>200 OK</code> returns one <a href="#playlist-object">Playlist object</a>. It is a single object, not an array.</p>
+<pre class="highlight"><code class="language-json">{
+  "id": 12,
+  "name": "Morning Jazz",
+  "songs": [
+    {
+      "id": 301,
+      "title": "Sample Song",
+      "artist": "Sample Artist"
+    }
+  ]
+}</code></pre>
+<p>If the playlist does not exist, the API returns <code>404 Not Found</code>.</p>
 <hr />
 <h2 id="deletes-a-specific-playlist-delete-specific-playlist">Deletes a specific playlist - DELETE Specific Playlist</h2>
-<p>Deletes a specific song playlist.</p>
-<h5 id="url_3"><strong>URL</strong></h5>
-<pre class="highlight"><code class="language-bash">DELETE https://api.muzicplayz.com/v3/playlist/{playlist-id}</code></pre>
-<h5 id="path-parameters_1"><strong>Path Parameters</strong></h5>
+<p>Deletes a specific playlist.</p>
+<h3 id="url_3">URL</h3>
+<pre class="highlight"><code class="language-text">DELETE https://api.muzicplayz.com/v3/playlist/{playlist-id}</code></pre>
+<h3 id="path-parameters_1">Path parameters</h3>
 <table>
 <thead>
 <tr>
@@ -686,116 +453,29 @@
 <tbody>
 <tr>
 <td><code>playlist-id</code></td>
-<td>Id of the playlist to return</td>
+<td>ID of the playlist to delete</td>
 <td>integer</td>
 <td style="text-align: center;">Yes</td>
 </tr>
 </tbody>
 </table>
-<h5 id="headers_3"><strong>Headers</strong></h5>
-<table>
-<thead>
-<tr>
-<th>Header Name</th>
-<th>Description</th>
-<th>Value</th>
-<th style="text-align: center;">Required</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>security</code></td>
-<td>Basic Authorization</td>
-<td></td>
-<td style="text-align: center;">Yes</td>
-</tr>
-</tbody>
-</table>
-<h5 id="sample-request_3"><strong>Sample Request</strong></h5>
-<pre class="highlight"><code class="language-bash">DELETE https://api.muzicplayz.com/v3/playlist/{playlist-id}
-  security:
-    - basauth: []
-  parameters:
-    - name: playlist-id
-      in: path
-      required: true
-      schema:
-        type: string </code></pre>
-<h5 id="response_3"><strong>Response</strong></h5>
-<ul>
-<li>
-<h6 id="details-of-the-error-message-in-response">Details of the error message in response.</h6>
-</li>
-</ul>
-<h6 id="componentsschemaserror"><code>/components/schemas/error</code></h6>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>Description</th>
-<th>Type</th>
-<th style="text-align: center;">Comments</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>errormsg</code></td>
-<td>Id of the playlist</td>
-<td>integer</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>logdata</code></td>
-<td>Name of the playlist</td>
-<td>string</td>
-<td style="text-align: center;"><a href="#componentsschemassong">Check logdata details</a></td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>
-<h6 id="details-of-logdata">Details of logdata.</h6>
-</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>Description</th>
-<th>Type</th>
-<th style="text-align: center;">Comments</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>entry</code></td>
-<td>Id of the song</td>
-<td>integer</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr>
-<td><code>date</code></td>
-<td>Name of the song</td>
-<td>integer</td>
-<td style="text-align: center;"></td>
-</tr>
-</tbody>
-</table>
-<h5 id="sample-response_3"><strong>Sample Response</strong></h5>
-<pre class="highlight"><code>{
-  "errormsg": "string",
-  "logdata": {
-    "entry": 0,
-    "date": 0
-  }
+<h3 id="sample-request_3">Sample request</h3>
+<pre class="highlight"><code class="language-bash">curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  -X DELETE "https://api.muzicplayz.com/v3/playlist/12" \
+  -H "Accept: application/json"</code></pre>
+<h3 id="response_3">Response</h3>
+<p><code>200 OK</code> means the playlist was deleted. The response has no body.</p>
+<pre class="highlight"><code class="language-http">HTTP/1.1 200 OK</code></pre>
+<p>If the playlist does not exist or is already deleted, the API returns <code>404 Not Found</code> with an <a href="#error-object">Error object</a>.</p>
+<pre class="highlight"><code class="language-json">{
+  "errormsg": "Playlist not found."
 }</code></pre>
 <hr />
-<hr />
 <h2 id="returns-a-specific-playlist-as-image-get-specific-playlist-as-image">Returns a specific playlist as Image - GET Specific Playlist as Image</h2>
-<p>Gets a specific song playlist as an image.</p>
-<h5 id="url_4"><strong>URL</strong></h5>
-<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist/{playlist-id}/image</code></pre>
-<h5 id="path-parameters_2"><strong>Path Parameters</strong></h5>
+<p>Gets a specific playlist as an image.</p>
+<h3 id="url_4">URL</h3>
+<pre class="highlight"><code class="language-text">GET https://api.muzicplayz.com/v3/playlist/{playlist-id}/image</code></pre>
+<h3 id="path-parameters_2">Path parameters</h3>
 <table>
 <thead>
 <tr>
@@ -808,43 +488,23 @@
 <tbody>
 <tr>
 <td><code>playlist-id</code></td>
-<td>Id of the playlist to return</td>
+<td>ID of the playlist to return</td>
 <td>integer</td>
 <td style="text-align: center;">Yes</td>
 </tr>
 </tbody>
 </table>
-<h5 id="headers_4"><strong>Headers</strong></h5>
-<table>
-<thead>
-<tr>
-<th>Header Name</th>
-<th>Description</th>
-<th>Value</th>
-<th style="text-align: center;">Required</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>security</code></td>
-<td>Basic Authorization</td>
-<td></td>
-<td style="text-align: center;">Yes</td>
-</tr>
-</tbody>
-</table>
-<h5 id="sample-request_4"><strong>Sample Request</strong></h5>
-<pre class="highlight"><code class="language-bash">GET https://api.muzicplayz.com/v3/playlist/{playlist-id}/image
-  security:
-    - basauth: []
-  parameters:
-    - name: playlist-id
-      in: path
-      required: true
-      schema:
-        type: string </code></pre>
-<h5 id="sample-response_4"><strong>Sample Response</strong></h5>
-<pre class="highlight"><code>string</code></pre>
+<h3 id="sample-request_4">Sample request</h3>
+<pre class="highlight"><code class="language-bash">curl -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist/12/image" \
+  -H "Accept: image/png" \
+  -o playlist.png</code></pre>
+<p>The <code>-o</code> option saves the image to a file named <code>playlist.png</code>.</p>
+<h3 id="response_4">Response</h3>
+<p><code>200 OK</code> returns the image as binary data, not JSON. The <code>Content-Type</code> header is <code>image/png</code> or <code>image/jpeg</code>.</p>
+<pre class="highlight"><code class="language-http">HTTP/1.1 200 OK
+Content-Type: image/png</code></pre>
+<p>If the playlist does not exist, the API returns <code>404 Not Found</code>.</p>
               
             </div>
           </div><footer>
