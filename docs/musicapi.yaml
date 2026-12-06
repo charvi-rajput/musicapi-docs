@@ -14,7 +14,6 @@ tags:
     externalDocs:
       description: More Info
       url: https://api.muzicplayz.com/v3/yourlibrary
-  
 
 paths:
   /playlist:
@@ -29,30 +28,47 @@ paths:
         - name: limit
           in: query
           required: false
+          description: Maximum number of playlists to return. The default is 20 and the maximum is 100.
           schema:
             type: integer
-          description: Number of playlists to return
+            minimum: 1
+            maximum: 100
+            default: 20
         - name: offset
           in: query
           required: false
-          description: Index of the first playlist to return
+          description: Number of playlists to skip. Use it with limit to get the next page. The default is 0.
           schema:
             type: integer
+            minimum: 0
+            default: 0
         - name: search
           in: query
           required: false
+          description: Returns only playlists whose name contains this text.
           schema:
             type: string
-          description: Searches a particular type of song
       responses:
-        200:
+        '200':
           description: OK
+          headers:
+            X-RateLimit-Limit:
+              $ref: "#/components/headers/XRateLimitLimit"
+            X-RateLimit-Remaining:
+              $ref: "#/components/headers/XRateLimitRemaining"
+            X-RateLimit-Reset:
+              $ref: "#/components/headers/XRateLimitReset"
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: "#/components/schemas/playlistwithsongs"
+        '401':
+          $ref: "#/components/responses/Unauthorized"
+        '429':
+          $ref: "#/components/responses/RateLimitExceeded"
+
 
     post:
       operationId: postplaylist
@@ -69,19 +85,23 @@ paths:
             schema:
               $ref: "#/components/schemas/newPlaylist"
       responses:
-        200:
+        '200':
           description: OK
+          headers:
+            X-RateLimit-Limit:
+              $ref: "#/components/headers/XRateLimitLimit"
+            X-RateLimit-Remaining:
+              $ref: "#/components/headers/XRateLimitRemaining"
+            X-RateLimit-Reset:
+              $ref: "#/components/headers/XRateLimitReset"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/playlistwithsongs"
-        429:
-          description: Rate limit exceeded
-          headers:
-            Retry-After:
-              description: Seconds to wait before retrying
-              schema:
-                type: integer
+        '401':
+          $ref: "#/components/responses/Unauthorized"
+        '429':
+          $ref: "#/components/responses/RateLimitExceeded"
 
   /playlist/{playlist-id}:
     get:
@@ -92,25 +112,28 @@ paths:
       tags:
         - Your Library
       parameters:
-        - name: playlist-id
-          in: path
-          required: true
-          schema:
-            type: string
+        - $ref: "#/components/parameters/PlaylistId"
       responses:
-        200:
+        '200':
           description: Successful response
+          headers:
+            X-RateLimit-Limit:
+              $ref: "#/components/headers/XRateLimitLimit"
+            X-RateLimit-Remaining:
+              $ref: "#/components/headers/XRateLimitRemaining"
+            X-RateLimit-Reset:
+              $ref: "#/components/headers/XRateLimitReset"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/playlistwithsongs"
-        429:
-          description: Rate limit exceeded
-          headers:
-            Retry-After:
-              description: Seconds to wait before retrying
-              schema:
-                type: integer
+        '401':
+          $ref: "#/components/responses/Unauthorized"
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '429':
+          $ref: "#/components/responses/RateLimitExceeded"
+
 
     delete:
       operationId: deleteplaylist
@@ -120,27 +143,24 @@ paths:
       tags:
         - Your Library
       parameters:
-        - name: playlist-id
-          in: path
-          required: true
-          schema:
-            type: string
+        - $ref: "#/components/parameters/PlaylistId"
       responses:
-        200:
+        '200':
           description: OK
-        401:
-          description: Already Deleted
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/error"
-        429:
-          description: Rate limit exceeded
           headers:
-            Retry-After:
-              description: Seconds to wait before retrying
-              schema:
-                type: integer
+            X-RateLimit-Limit:
+              $ref: "#/components/headers/XRateLimitLimit"
+            X-RateLimit-Remaining:
+              $ref: "#/components/headers/XRateLimitRemaining"
+            X-RateLimit-Reset:
+              $ref: "#/components/headers/XRateLimitReset"
+        '401':
+          $ref: "#/components/responses/Unauthorized"
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '429':
+          $ref: "#/components/responses/RateLimitExceeded"
+
 
   /playlist/{playlist-id}/image:
     get:
@@ -151,14 +171,17 @@ paths:
       tags:
         - Your Library
       parameters:
-        - name: playlist-id
-          in: path
-          required: true
-          schema:
-            type: string
+        - $ref: "#/components/parameters/PlaylistId"
       responses:
-        200:
+        '200':
           description: OK
+          headers:
+            X-RateLimit-Limit:
+              $ref: "#/components/headers/XRateLimitLimit"
+            X-RateLimit-Remaining:
+              $ref: "#/components/headers/XRateLimitRemaining"
+            X-RateLimit-Reset:
+              $ref: "#/components/headers/XRateLimitReset"
           content:
             image/png:
               schema:
@@ -168,15 +191,78 @@ paths:
               schema:
                 type: string
                 format: binary
-        429:
-          description: Rate limit exceeded
-          headers:
-            Retry-After:
-              description: Seconds to wait before retrying
-              schema:
-                type: integer
+        '401':
+          $ref: "#/components/responses/Unauthorized"
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '429':
+          $ref: "#/components/responses/RateLimitExceeded"
 
 components:
+  parameters:
+    PlaylistId:
+      name: playlist-id
+      in: path
+      required: true
+      description: The ID of the playlist.
+      schema:
+        type: integer
+
+  headers:
+    RetryAfter:
+      description: Seconds to wait before you retry.
+      schema:
+        type: integer
+    XRateLimitLimit:
+      description: The maximum number of requests allowed in the current window.
+      schema:
+        type: integer
+    XRateLimitRemaining:
+      description: The number of requests you have left in the current window.
+      schema:
+        type: integer
+    XRateLimitReset:
+      description: The time the window resets, as a Unix timestamp in seconds.
+      schema:
+        type: integer
+
+  responses:
+    RateLimitExceeded:
+      description: Rate limit exceeded. Wait the number of seconds in the Retry-After header, then retry.
+      headers:
+        Retry-After:
+          $ref: "#/components/headers/RetryAfter"
+        X-RateLimit-Limit:
+          $ref: "#/components/headers/XRateLimitLimit"
+        X-RateLimit-Remaining:
+          $ref: "#/components/headers/XRateLimitRemaining"
+        X-RateLimit-Reset:
+          $ref: "#/components/headers/XRateLimitReset"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/error"
+          example:
+            errormsg: Too many requests. Retry after 30 seconds.
+
+    Unauthorized:
+      description: Your credentials are missing or invalid.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/error"
+          example:
+            errormsg: Missing or invalid credentials
+
+    NotFound:
+      description: The playlist does not exist or is already deleted.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/error"
+          example:
+            errormsg: Playlist not found.
+
   schemas:
     newPlaylist:
       type: object
@@ -218,15 +304,19 @@ components:
       properties:
         errormsg:
           type: string
+          description: A message that describes the error.
         logdata:
           type: object
+          description: Log details for the error.
           properties:
             entry:
               type: integer
+              description: The log entry number.
             date:
               type: integer
+              description: The date of the log entry.
 
   securitySchemes:
-      basauth:
-        type: http
-        scheme: basic
+    basauth:
+      type: http
+      scheme: basic
