@@ -54,7 +54,17 @@
               <ul class="current">
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Authentication</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#request">Request</a>
+    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">How it works</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#make-your-first-request">Make your first request</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#use-https">Use https</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#keep-your-credentials-safe">Keep your credentials safe</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#authentication-errors">Authentication errors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#related">Related</a>
     </li>
     </ul>
                   </li>
@@ -109,13 +119,51 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="api-authentication">API Authentication</h1>
-<p>All Music API endpoints require a basic authorization in the <code>security</code> header.</p>
-<h2 id="request">Request</h2>
-<pre class="highlight"><code>/playlist:
-  get:
-    Host: (https://api.muzicplayz.com/v3)  
-    security:
-      - basauth: []</code></pre>
+<p>The Music API uses HTTP Basic authentication. Every endpoint requires it. Send your username and password in the <code>Authorization</code> header with every request.</p>
+<blockquote>
+<p><strong>Note:</strong> The Music API is a sample project, so the credentials in these examples are placeholders.</p>
+</blockquote>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>Join your username and password with a colon: <code>username:password</code>.</li>
+<li>Encode the result in base64.</li>
+<li>Send it in the header as <code>Authorization: Basic &lt;encoded value&gt;</code>.</li>
+</ol>
+<p>For example, the username <code>user</code> and the password <code>pass</code> become:</p>
+<pre class="highlight"><code class="language-http">Authorization: Basic dXNlcjpwYXNz</code></pre>
+<p>curl does the encoding for you when you use the <code>-u</code> option.</p>
+<h2 id="make-your-first-request">Make your first request</h2>
+<pre class="highlight"><code class="language-bash">curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist?limit=10" \
+  -H "Accept: application/json"</code></pre>
+<p>A successful request returns <code>200 OK</code> with a list of your playlists. See <a href="../endpoints/">Endpoints</a> for every request you can make.</p>
+<h2 id="use-https">Use https</h2>
+<p>Base64 is encoding, not encryption. Anyone who can see the header can decode your username and password. Always send requests over <code>https</code>, which encrypts the header while it travels. Never use <code>http</code>.</p>
+<h2 id="keep-your-credentials-safe">Keep your credentials safe</h2>
+<ul>
+<li>Never put your username or password in a URL.</li>
+<li>Never commit them to a repository. Store them in environment variables instead, for example <code>-u "$MUSIC_API_USER:$MUSIC_API_PASSWORD"</code>.</li>
+<li>Use the placeholders <code>YOUR_USERNAME</code> and <code>YOUR_PASSWORD</code> when you share code.</li>
+</ul>
+<h2 id="authentication-errors">Authentication errors</h2>
+<p>If your credentials are missing or invalid, the API returns <code>401 Unauthorized</code>.</p>
+<pre class="highlight"><code class="language-http">HTTP/1.1 401 Unauthorized
+Content-Type: application/json</code></pre>
+<pre class="highlight"><code class="language-json">{
+  "errormsg": "Missing or invalid credentials"
+}</code></pre>
+<p>To fix it:</p>
+<ol>
+<li>Check that the request includes the <code>Authorization</code> header, or the <code>-u</code> option in curl.</li>
+<li>Check that your username and password are correct.</li>
+<li>Check that the request uses <code>https</code>.</li>
+</ol>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../endpoints/">Endpoints</a></li>
+<li><a href="../errors/">Errors and status codes</a></li>
+<li><a href="../rate-limits/">Rate limits</a></li>
+</ul>
               
             </div>
           </div><footer>
