@@ -1,70 +1,100 @@
-# API Endpoints 
+# API Endpoints
 
-The following endpoints allow you to Get, Create & Delete your Playlists via the Music API.
+The following endpoints allow you to get, create and delete your playlists via the Music API.
+
+**Base URL:** `https://api.muzicplayz.com/v3`
+
+Every request needs HTTP Basic authentication over `https`. See [Authentication](authentication.md). In the examples, `-u YOUR_USERNAME:YOUR_PASSWORD` makes curl send the `Authorization: Basic ...` header for you. Run the examples in a Unix-style shell. In Windows PowerShell, use `curl.exe` instead of `curl`.
+
+Any endpoint can return `401`, `404` or `429`. See [Errors & status codes](errors.md) and [Rate limits](rate-limits.md).
+
+## Data objects
+
+### Playlist object
+
+| Element | Type | Description |
+| --- | --- | --- |
+| `id` | integer | ID of the playlist |
+| `name` | string | Name of the playlist |
+| `songs` | array | Songs in the playlist. See [Song object](#song-object). |
+
+### Song object
+
+| Element | Type | Description |
+| --- | --- | --- |
+| `id` | integer | ID of the song |
+| `title` | string | Title of the song |
+| `artist` | string | Name of the artist |
+
+### Error object
+
+| Element | Type | Description |
+| --- | --- | --- |
+| `errormsg` | string | A message that describes the error |
+| `logdata` | object | Log details for the error. Not every error includes it. |
+| `logdata.entry` | integer | The log entry number |
+| `logdata.date` | integer | The date of the log entry |
+
+-----
 
 ## Returns the playlists - GET Playlists
-Gets all the song playlists of a user.
 
-##### **URL** 
+Gets all the playlists of a user.
 
-```bash
+### URL
+
+```text
 GET https://api.muzicplayz.com/v3/playlist
 ```
 
-##### **Query Parameters**
+### Query parameters
 
-| Parameter | Description                                                                                      | Type    | Required |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `limit`   | Number of playlists to return                                                                    | integer |    No    |
-| `offset`  | Index of the first playlist to return (e.g., `0` = start at beginning, `10` = skip first 10)     | integer |    No    |
-| `search`  | Filter/Search for playlists matching a specific keyword or type of song                          | string  |    No    |
+| Parameter | Description | Type | Default | Required |
+| --- | --- | --- | --- | :---: |
+| `limit` | Maximum number of playlists to return. The maximum is 100. | integer | 20 | No |
+| `offset` | Number of playlists to skip. Use it with `limit` to get the next page. | integer | 0 | No |
+| `search` | Returns only playlists whose name contains this text. | string | None | No |
 
-##### **Headers**
+### Pagination
 
-| Header Name | Description                                                                                      | Value    | Required |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `security`   | Basic Authorization                                                                           |          |    Yes    |
+This endpoint returns playlists in pages. Use `limit` and `offset` to move through them.
 
-##### **Sample Request**
+To get a page, use this formula:
+
+`offset = (page number - 1) x limit`
+
+For the third page with 20 playlists per page, the offset is 40:
 
 ```bash
-GET https://api.muzicplayz.com/v3/playlist?limit=10&offset=20&search=jazz 
-  security: 
-    - basauth: [] 
+curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist?limit=20&offset=40" \
+  -H "Accept: application/json"
 ```
 
-##### **Response**
-- ###### Details of the playlist with songs.
-###### `/components/schemas/playlistwithsongs`
+The response is an array with no total count. If it contains fewer playlists than your `limit`, or is an empty array, you have reached the last page.
 
+### Sample request
 
-| Element | Description                                                                                      | Type    | Comments |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `id`   | Id of the playlist  | integer |      |
-| `name` | Name of the playlist | string |      |
-| `songs`| Array of song details | array | [Check song details](#componentsschemassong)     | 
+```bash
+curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist?limit=10&offset=20&search=jazz" \
+  -H "Accept: application/json"
+```
 
+### Response
 
-- ###### Details of related to the songs in the playlist.
-###### `/components/schemas/song`
+`200 OK` returns an array of [Playlist objects](#playlist-object).
 
-| Element | Description                                                                                      | Type    | Comments |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `id`   | Id of the song  | integer |       |
-| `title` | Name of the song | string |      |
-| `artist`| Name of the song | string |      | 
-
-##### **Sample Response**
-``` 
+```json
 [
   {
-    "id": 0,
-    "name": "string",
+    "id": 12,
+    "name": "Morning Jazz",
     "songs": [
       {
-        "id": 0,
-        "title": "string",
-        "artist": "string"
+        "id": 301,
+        "title": "Sample Song",
+        "artist": "Sample Artist"
       }
     ]
   }
@@ -73,80 +103,53 @@ GET https://api.muzicplayz.com/v3/playlist?limit=10&offset=20&search=jazz
 
 -----
 
------
-
 ## Creates a playlist - POST Playlist
-Creates a song playlist.
 
-##### **URL** 
+Creates a playlist.
 
-```bash
+### URL
+
+```text
 POST https://api.muzicplayz.com/v3/playlist
 ```
 
-##### **Headers**
+### Request body
 
-| Header Name | Description                                                                                      | Value    | Required |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `security`   | Basic Authorization                                                                           |          |    Yes    |
+| Element | Description | Type | Required |
+| --- | --- | --- | :---: |
+| `name` | Name of the playlist | string | Yes |
+| `songIds` | IDs of the songs to add | array of integers | Yes |
 
-
-##### **Request Body**
-
-- ###### Details of the new song playlist
-###### `/components/schemas/newPlaylist`
-
-| Element | Description                                                                                      | Type    | Required |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `name` | Name of the playlist | string | Yes     |
-| `songIds`| Array of song Ids | array |    Yes    | 
-
-
-##### **Sample Request**
-
-``` bash
-POST https://api.muzicplayz.com/v3/playlist
-  security: 
-    - basauth: []
-  requestBody:
-    required: true
-    content:
-      application/json:
-      schema:
-        $ref: "#/components/schemas/newPlaylist"
-```
-
-##### **Response**
-- ###### Details of the playlist with songs.
-###### `/components/schemas/playlistwithsongs`
-
-| Element | Description                                                                                      | Type    | Comments |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `id`   | Id of the playlist  | integer |      |
-| `name` | Name of the playlist | string |      |
-| `songs`| Array of song details | array | [Check song details](#componentsschemassong)     |
-
-- ###### Details of related to the songs in the playlist.
-###### `/components/schemas/song`
-
-| Element | Description                                                                                      | Type    | Comments |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `id`   | Id of the song  | integer |       |
-| `title` | Name of the song | string |      |
-| `artist`| Name of the song | string |      | 
-
-
-##### **Sample Response**
+### Sample request
 
 ```bash
+curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  -X POST "https://api.muzicplayz.com/v3/playlist" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{"name": "Morning Jazz", "songIds": [301, 302]}'
+```
+
+`Content-Type: application/json` tells the API the body is JSON.
+
+### Response
+
+`200 OK` returns the new [Playlist object](#playlist-object).
+
+```json
 {
-  "id": 0,
-  "name": "string",
+  "id": 13,
+  "name": "Morning Jazz",
   "songs": [
     {
-      "id": 0,
-      "title": "string",
-      "artist": "string"
+      "id": 301,
+      "title": "Sample Song",
+      "artist": "Sample Artist"
+    },
+    {
+      "id": 302,
+      "title": "Another Sample Song",
+      "artist": "Sample Artist"
     }
   ]
 }
@@ -154,193 +157,128 @@ POST https://api.muzicplayz.com/v3/playlist
 
 -----
 
------
-
 ## Returns a specific playlist - GET Specific Playlist
-Gets a specific song playlist.
 
-##### **URL** 
+Gets a specific playlist.
 
-```bash
+### URL
+
+```text
 GET https://api.muzicplayz.com/v3/playlist/{playlist-id}
 ```
 
-##### **Path Parameters**
+### Path parameters
 
-| Parameter | Description                                                                                      | Type    | Required |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `playlist-id`   | Id of the playlist to return                                                         | integer |   Yes     |
+| Parameter | Description | Type | Required |
+| --- | --- | --- | :---: |
+| `playlist-id` | ID of the playlist to return | integer | Yes |
 
-
-##### **Headers**
-
-| Header Name | Description                                                                                      | Value    | Required |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `security`   | Basic Authorization                                                                           |          |    Yes    |
-
-##### **Sample Request**
+### Sample request
 
 ```bash
-GET https://api.muzicplayz.com/v3/playlist/{playlist-id}
-  security:
-    - basauth: []
-  parameters:
-    - name: playlist-id
-      in: path
-      required: true
-      schema:
-        type: string 
+curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist/12" \
+  -H "Accept: application/json"
 ```
 
-##### **Response**
-- ###### Details of the playlist with songs.
-###### `/components/schemas/playlistwithsongs`
+### Response
 
+`200 OK` returns one [Playlist object](#playlist-object). It is a single object, not an array.
 
-| Element | Description                                                                                      | Type    | Comments |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `id`   | Id of the playlist  | integer |      |
-| `name` | Name of the playlist | string |      |
-| `songs`| Array of song details | array | [Check song details](#componentsschemassong)     | 
-
-
-- ###### Details of related to the songs in the playlist.
-###### `/components/schemas/song`
-
-| Element | Description                                                                                      | Type    | Comments |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `id`   | Id of the song  | integer |       |
-| `title` | Name of the song | string |      |
-| `artist`| Name of the song | string |      | 
-
-##### **Sample Response**
-``` 
-[
-  {
-    "id": 0,
-    "name": "string",
-    "songs": [
-      {
-        "id": 0,
-        "title": "string",
-        "artist": "string"
-      }
-    ]
-  }
-]
+```json
+{
+  "id": 12,
+  "name": "Morning Jazz",
+  "songs": [
+    {
+      "id": 301,
+      "title": "Sample Song",
+      "artist": "Sample Artist"
+    }
+  ]
+}
 ```
 
------
+If the playlist does not exist, the API returns `404 Not Found`.
 
 -----
 
 ## Deletes a specific playlist - DELETE Specific Playlist
-Deletes a specific song playlist.
 
-##### **URL** 
+Deletes a specific playlist.
 
-```bash
+### URL
+
+```text
 DELETE https://api.muzicplayz.com/v3/playlist/{playlist-id}
 ```
 
-##### **Path Parameters**
+### Path parameters
 
-| Parameter | Description                                                                                      | Type    | Required |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `playlist-id`   | Id of the playlist to return                                                         | integer |   Yes     |
+| Parameter | Description | Type | Required |
+| --- | --- | --- | :---: |
+| `playlist-id` | ID of the playlist to delete | integer | Yes |
 
-
-##### **Headers**
-
-| Header Name | Description                                                                                      | Value    | Required |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `security`   | Basic Authorization                                                                           |          |    Yes    |
-
-##### **Sample Request**
+### Sample request
 
 ```bash
-DELETE https://api.muzicplayz.com/v3/playlist/{playlist-id}
-  security:
-    - basauth: []
-  parameters:
-    - name: playlist-id
-      in: path
-      required: true
-      schema:
-        type: string 
+curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  -X DELETE "https://api.muzicplayz.com/v3/playlist/12" \
+  -H "Accept: application/json"
 ```
 
-##### **Response**
-- ###### Details of the error message in response.
-###### `/components/schemas/error`
+### Response
 
+`200 OK` means the playlist was deleted. The response has no body.
 
-| Element | Description                                                                                      | Type    | Comments |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `errormsg`   | Id of the playlist  | integer |      |
-| `logdata` | Name of the playlist | string |  [Check logdata details](#componentsschemassong)     |
+```http
+HTTP/1.1 200 OK
+```
 
-- ###### Details of logdata.
+If the playlist does not exist or is already deleted, the API returns `404 Not Found` with an [Error object](#error-object).
 
-| Element | Description                                                                                      | Type    | Comments |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `entry`   | Id of the song  | integer |       |
-| `date` | Name of the song | integer |      |
-
-##### **Sample Response**
-``` 
+```json
 {
-  "errormsg": "string",
-  "logdata": {
-    "entry": 0,
-    "date": 0
-  }
+  "errormsg": "Playlist not found."
 }
 ```
 
 -----
 
------
-
 ## Returns a specific playlist as Image - GET Specific Playlist as Image
-Gets a specific song playlist as an image.
 
-##### **URL** 
+Gets a specific playlist as an image.
 
-```bash
+### URL
+
+```text
 GET https://api.muzicplayz.com/v3/playlist/{playlist-id}/image
 ```
 
-##### **Path Parameters**
+### Path parameters
 
-| Parameter | Description                                                                                      | Type    | Required |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `playlist-id`   | Id of the playlist to return                                                         | integer |   Yes     |
+| Parameter | Description | Type | Required |
+| --- | --- | --- | :---: |
+| `playlist-id` | ID of the playlist to return | integer | Yes |
 
-
-##### **Headers**
-
-| Header Name | Description                                                                                      | Value    | Required |
-|-----------|--------------------------------------------------------------------------------------------------|---------|:--------:|
-| `security`   | Basic Authorization                                                                           |          |    Yes    |
-
-##### **Sample Request**
+### Sample request
 
 ```bash
-GET https://api.muzicplayz.com/v3/playlist/{playlist-id}/image
-  security:
-    - basauth: []
-  parameters:
-    - name: playlist-id
-      in: path
-      required: true
-      schema:
-        type: string 
+curl -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist/12/image" \
+  -H "Accept: image/png" \
+  -o playlist.png
 ```
 
-##### **Sample Response**
-``` 
-string
+The `-o` option saves the image to a file named `playlist.png`.
+
+### Response
+
+`200 OK` returns the image as binary data, not JSON. The `Content-Type` header is `image/png` or `image/jpeg`.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: image/png
 ```
 
-
+If the playlist does not exist, the API returns `404 Not Found`.
