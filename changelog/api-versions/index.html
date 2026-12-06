@@ -79,35 +79,35 @@
               <ul class="current">
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">API Version History</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#version-100-initial-public-release">Version 1.0.0 – Initial Public Release</a>
+    <li class="toctree-l2"><a class="reference internal" href="#versioning-policy">Versioning policy</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#version-200-rate-limits-pagination-limits-and-404-responses">Version 2.0.0 - Rate limits, pagination limits and 404 responses</a>
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#summary">Summary</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#new-features">New Features</a>
+    <li class="toctree-l3"><a class="reference internal" href="#breaking-changes">Breaking changes</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#technical-details">Technical Details</a>
+    <li class="toctree-l3"><a class="reference internal" href="#new-features">New features</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#documentation-tools">Documentation &amp; Tools</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#known-limitations">Known Limitations</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#versioning-policy">Versioning Policy</a>
+    <li class="toctree-l3"><a class="reference internal" href="#known-limitations">Known limitations</a>
     </li>
         </ul>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#version-110-new-features-release">Version 1.1.0 – New Features Release</a>
+    <li class="toctree-l2"><a class="reference internal" href="#version-110-new-features-release">Version 1.1.0 - New Features Release</a>
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#summary_1">Summary</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#new-features_1">New Features</a>
+    <li class="toctree-l3"><a class="reference internal" href="#new-features_1">New features</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#technical-details_1">Technical Details</a>
+        </ul>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#documentation-tools_1">Documentation &amp; Tools</a>
+    <li class="toctree-l2"><a class="reference internal" href="#version-100-initial-public-release">Version 1.0.0 - Initial Public Release</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#summary_2">Summary</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#known-limitations_1">Known Limitations</a>
+    <li class="toctree-l3"><a class="reference internal" href="#new-features_2">New features</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#versioning-policy_1">Versioning Policy</a>
+    <li class="toctree-l3"><a class="reference internal" href="#technical-details">Technical details</a>
     </li>
         </ul>
     </li>
@@ -139,110 +139,124 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="api-version-history">API Version History</h1>
-<p>This page documents all publicly released versions of the Music API.</p>
+<p>This page lists every public release of the Music API, newest first.</p>
+<h2 id="versioning-policy">Versioning policy</h2>
+<p>The Music API follows <a href="https://semver.org">Semantic Versioning</a>. A version number has three parts: MAJOR.MINOR.PATCH.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>It changes when</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAJOR</td>
+<td>A change is not backward compatible. Existing code may break.</td>
+<td>1.1.0 to 2.0.0</td>
+</tr>
+<tr>
+<td>MINOR</td>
+<td>A feature is added in a backward-compatible way.</td>
+<td>1.0.0 to 1.1.0</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>A bug is fixed in a backward-compatible way.</td>
+<td>1.1.0 to 1.1.1</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> The <code>version</code> field in the OpenAPI file (0.3.0) is the version of the specification document. It is separate from the API release numbers on this page.</p>
+</blockquote>
 <hr />
-<h2 id="version-100-initial-public-release">Version 1.0.0 – Initial Public Release</h2>
-<p><strong>Release Date:</strong> 2025-03-15<br />
+<h2 id="version-200-rate-limits-pagination-limits-and-404-responses">Version 2.0.0 - Rate limits, pagination limits and 404 responses</h2>
+<p><strong>Release date:</strong> 2026-12-06<br />
 <strong>Status:</strong> Stable<br />
-<strong>Version Type:</strong> Major Release</p>
+<strong>Version type:</strong> Major release (contains a breaking change)</p>
 <h3 id="summary">Summary</h3>
-<p>Version 1.0.0 marks the <strong>first official release</strong> of the Music API. This version includes all core playlist management features and introduces basic authentication.</p>
-<h3 id="new-features">New Features</h3>
+<p>Version 2.0.0 adds rate limits and pagination limits. It also changes the status code returned when a playlist does not exist. If your code handles the old <code>401</code> response to a <code>DELETE</code> request, update it before you upgrade.</p>
+<h3 id="breaking-changes">Breaking changes</h3>
+<p><code>DELETE /playlist/{playlist-id}</code> now returns <code>404 Not Found</code>, instead of <code>401 Unauthorized</code>, when the playlist does not exist or is already deleted. A <code>401</code> now always means your credentials are missing or invalid.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Before 2.0.0</th>
+<th>From 2.0.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status code</td>
+<td><code>401 Unauthorized</code></td>
+<td><code>404 Not Found</code></td>
+</tr>
+<tr>
+<td>Response body</td>
+<td><code>{ "errormsg": "This playlist is already deleted." }</code></td>
+<td><code>{ "errormsg": "Playlist not found." }</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to migrate</strong></p>
 <ol>
-<li>
-<p><strong>Playlist Management Endpoints</strong><br />
-<code>POST /playlist</code> : Create a new playlist<br />
-<code>GET /playlist</code> : Fetch all playlists for the authenticated user<br />
-<code>DELETE /playlist/{playlist_id}</code> : Delete a playlist by Id    </p>
-</li>
-<li>
-<p><strong>Authentication</strong><br />
-Basic Authentication via -
-<pre class="highlight"><code class="language-bash">security:
-  - basauth: []</code></pre></p>
-</li>
-<li>
-<p><strong>Rate Limiting/ Throttling</strong><br />
-Number of Requests that this API can receive in a specific period are <em>none by default</em>.</p>
-</li>
+<li>Find code that treats a <code>401</code> response to a <code>DELETE</code> request as "already deleted".</li>
+<li>Handle <code>404</code> for that case instead.</li>
+<li>Treat <code>401</code> only as a problem with your credentials. See <a href="../../api/authentication/">Authentication</a>.</li>
 </ol>
-<h3 id="technical-details">Technical Details</h3>
+<h3 id="new-features">New features</h3>
 <ul>
-<li>API versioning is supported via the base path (<code>/v3</code>)</li>
-<li>JSON is the default request and response format</li>
-<li>All endpoints follow RESTful principles</li>
-<li>Error responses follow a unified schema :</li>
+<li><strong>Rate limits.</strong> Requests are now limited for each account. A request over the limit returns <code>429 Too Many Requests</code> with a <code>Retry-After</code> header, and responses include <code>X-RateLimit-*</code> headers. See <a href="../../api/rate-limits/">Rate limits</a>.</li>
+<li><strong>Pagination limits.</strong> <code>limit</code> on <code>GET /playlist</code> defaults to 20 and has a maximum of 100. <code>offset</code> defaults to 0. See <a href="../../api/endpoints/">Endpoints</a>.</li>
+<li><strong>404 responses.</strong> <code>GET /playlist/{playlist-id}</code> and <code>GET /playlist/{playlist-id}/image</code> return <code>404 Not Found</code> when the playlist does not exist.</li>
 </ul>
-<pre class="highlight"><code class="language-json">  {
-    "errormsg": "This is an error msg"
-  }</code></pre>
-<h3 id="documentation-tools">Documentation &amp; Tools</h3>
+<h3 id="known-limitations">Known limitations</h3>
 <ul>
-<li>Static documentation site available via MkDocs </li>
-<li>Generated via Swagger/OpenAPI specifications</li>
+<li>No support for file uploads or media streaming yet.</li>
+<li>Webhooks and SDKs are not yet available.</li>
 </ul>
-<h3 id="known-limitations">Known Limitations</h3>
-<ul>
-<li>No support for file uploads or media streaming yet</li>
-<li>Webhooks and SDKs are not yet available</li>
-</ul>
-<h3 id="versioning-policy">Versioning Policy</h3>
-<p>The Music API follows <em>Semantic Versioning :</em></p>
-<pre class="highlight"><code class="language-bash">MAJOR: Incompatible API changes
-
-MINOR: Backward-compatible feature additions
-
-PATCH: Backward-compatible bug fixes</code></pre>
 <hr />
-<hr />
-<h2 id="version-110-new-features-release">Version 1.1.0 – New Features Release</h2>
-<p><strong>Release Date:</strong> 2025-04-26<br />
+<h2 id="version-110-new-features-release">Version 1.1.0 - New Features Release</h2>
+<p><strong>Release date:</strong> 2025-04-26<br />
 <strong>Status:</strong> Stable<br />
-<strong>Version Type:</strong> Minor Release</p>
+<strong>Version type:</strong> Minor release</p>
 <h3 id="summary_1">Summary</h3>
-<p>Version 1.1.0 marks the <strong>new features release</strong> of the Music API. This version includes some more playlist management features with basic authentication.</p>
-<h3 id="new-features_1">New Features</h3>
-<ol>
-<li>
-<p><strong>Playlist Management Endpoints</strong> <br />
-<code>GET /playlist/{playlist-id}</code> : Fetch a playlist by Id<br />
-<code>GET /playlist/{playlist_id}/image</code> : Fetch a playlist by Id as image </p>
-</li>
-<li>
-<p><strong>Authentication</strong><br />
-Basic Authentication via -
-<pre class="highlight"><code class="language-bash">security:
-  - basauth: []</code></pre></p>
-</li>
-<li>
-<p><strong>Rate Limiting/ Throttling</strong><br />
-Number of Requests that this API can receive in a specific period are <em>none by default</em>.</p>
-</li>
-</ol>
-<h3 id="technical-details_1">Technical Details</h3>
+<p>Version 1.1.0 adds endpoints to fetch a single playlist and to fetch a playlist as an image.</p>
+<h3 id="new-features_1">New features</h3>
 <ul>
-<li>API versioning is supported via the base path (<code>/v3</code>)</li>
-<li>JSON is the default request and response format</li>
-<li>All endpoints follow RESTful principles</li>
+<li><code>GET /playlist/{playlist-id}</code>: fetch a playlist by ID.</li>
+<li><code>GET /playlist/{playlist-id}/image</code>: fetch a playlist by ID as an image.</li>
 </ul>
-<h3 id="documentation-tools_1">Documentation &amp; Tools</h3>
+<hr />
+<h2 id="version-100-initial-public-release">Version 1.0.0 - Initial Public Release</h2>
+<p><strong>Release date:</strong> 2025-03-15<br />
+<strong>Status:</strong> Stable<br />
+<strong>Version type:</strong> Major release</p>
+<h3 id="summary_2">Summary</h3>
+<p>Version 1.0.0 is the first official release of the Music API. It includes the core playlist features and HTTP Basic authentication.</p>
+<h3 id="new-features_2">New features</h3>
 <ul>
-<li>Static documentation site available via MkDocs </li>
-<li>Generated via Swagger/OpenAPI specifications</li>
+<li><code>POST /playlist</code>: create a new playlist.</li>
+<li><code>GET /playlist</code>: fetch all playlists for the authenticated user.</li>
+<li><code>DELETE /playlist/{playlist-id}</code>: delete a playlist by ID.</li>
+<li><strong>Authentication:</strong> HTTP Basic, sent in the <code>Authorization</code> header.</li>
 </ul>
-<h3 id="known-limitations_1">Known Limitations</h3>
+<h3 id="technical-details">Technical details</h3>
 <ul>
-<li>No support for file uploads or media streaming yet</li>
-<li>Webhooks and SDKs are not yet available</li>
+<li>The base path is <code>/v3</code>.</li>
+<li>JSON is the default request and response format.</li>
+<li>All endpoints follow RESTful principles.</li>
+<li>Error responses use one format:</li>
 </ul>
-<h3 id="versioning-policy_1">Versioning Policy</h3>
-<p>The Music API follows <em>Semantic Versioning :</em></p>
-<p><pre class="highlight"><code class="language-bash">MAJOR: Incompatible API changes
-
-MINOR: Backward-compatible feature additions
-
-PATCH: Backward-compatible bug fixes</code></pre>
-Future versions will be listed below as they are released.</p>
+<pre class="highlight"><code class="language-json">{
+  "errormsg": "This is an error message"
+}</code></pre>
+<ul>
+<li>This release has no rate limits.</li>
+</ul>
               
             </div>
           </div><footer>
