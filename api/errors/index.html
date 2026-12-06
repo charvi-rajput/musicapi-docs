@@ -60,15 +60,21 @@
                   </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Errors & Status Codes</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#success-responses">Success Responses</a>
+    <li class="toctree-l2"><a class="reference internal" href="#success-responses">Success responses</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#error-responses">Error Responses</a>
+    <li class="toctree-l2"><a class="reference internal" href="#error-responses">Error responses</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#error-response-format">Error response format</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#example-error">Example Error</a>
+    <li class="toctree-l3"><a class="reference internal" href="#example-401-unauthorized">Example: 401 Unauthorized</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#example-error_1">Example Error</a>
+    <li class="toctree-l3"><a class="reference internal" href="#example-404-not-found">Example: 404 Not Found</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#example-429-too-many-requests">Example: 429 Too Many Requests</a>
     </li>
         </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#related">Related</a>
     </li>
     </ul>
                   </li>
@@ -117,8 +123,8 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="errors-status-codes">Errors &amp; Status Codes</h1>
-<p>The Music API uses standard HTTP status codes to indicate success or failure.</p>
-<h2 id="success-responses">Success Responses</h2>
+<p>The Music API uses standard HTTP status codes to show whether a request worked.</p>
+<h2 id="success-responses">Success responses</h2>
 <table>
 <thead>
 <tr>
@@ -131,15 +137,14 @@
 <tr>
 <td>200</td>
 <td>OK</td>
-<td>Successful Response for all operations</td>
+<td>The request worked. Successful response for all operations.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="error-responses">Error Responses</h2>
+<h2 id="error-responses">Error responses</h2>
 <table>
 <thead>
 <tr>
-<th>S.No</th>
 <th>Code</th>
 <th>Description</th>
 <th>Comments</th>
@@ -147,38 +152,59 @@
 </thead>
 <tbody>
 <tr>
-<td>1.</td>
 <td>401</td>
-<td>Unauthorised</td>
-<td>Already Deleted for Delete operation</td>
+<td>Unauthorized</td>
+<td>Your credentials are missing or invalid.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found</td>
+<td>The playlist does not exist or is already deleted.</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Too Many Requests</td>
+<td>Your account sent more requests than the limit allows. Wait the number of seconds in the <code>Retry-After</code> header, then retry. See <a href="../rate-limits/">Rate limits</a>.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="example-error">Example Error</h3>
-<pre class="highlight"><code class="language-json">{
-  "errormsg": "This playlist is already deleted."
-}</code></pre>
+<h2 id="error-response-format">Error response format</h2>
+<p>Every error returns JSON with these fields.</p>
 <table>
 <thead>
 <tr>
-<th>S.No</th>
-<th>Code</th>
+<th>Field</th>
+<th>Type</th>
 <th>Description</th>
-<th>Comments</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>2.</td>
-<td>429 Too Many Request</td>
-<td>Your API key sent more requests than its limit allows in the current time window.</td>
-<td>Already Deleted for Delete operation</td>
+<td><code>errormsg</code></td>
+<td>string</td>
+<td>A message that describes the error.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="example-error_1">Example Error</h3>
-<pre class="highlight"><code class="language-json">{ "error": "rate_limit_exceeded", "message": "Too many requests. Retry after 30 seconds.", "retry_after": 30 
+<h3 id="example-401-unauthorized">Example: 401 Unauthorized</h3>
+<pre class="highlight"><code class="language-json">{ 
+"errormsg": "Missing or invalid credentials" 
 }</code></pre>
+<h3 id="example-404-not-found">Example: 404 Not Found</h3>
+<pre class="highlight"><code class="language-json">{ 
+"errormsg": "Playlist not found." 
+}</code></pre>
+<h3 id="example-429-too-many-requests">Example: 429 Too Many Requests</h3>
+<pre class="highlight"><code class="language-http">HTTP/1.1 429 Too Many Requests
+Retry-After: 30</code></pre>
+<pre class="highlight"><code class="language-json">{
+  "errormsg": "Too many requests. Retry after 30 seconds."
+}</code></pre>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../rate-limits/">Rate limits</a></li>
+<li><a href="../authentication/">Authentication</a></li>
+</ul>
               
             </div>
           </div><footer>

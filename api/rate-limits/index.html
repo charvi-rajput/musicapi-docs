@@ -119,7 +119,7 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="rate-limits">Rate limits</h1>
-<p>The Music API limits how many requests one API key can send in a set time. Limits keep the API fast and fair for every developer. When you go over a limit, the API returns <code>429 Too Many Requests</code> until the time window resets.</p>
+<p>The Music API limits how many requests one account can send in a set time. Limits keep the API fast and fair for every developer. When you go over a limit, the API returns <code>429 Too Many Requests</code> until the time window resets.</p>
 <blockquote>
 <p><strong>Note:</strong> The Music API is a sample project. The limits below are example values.</p>
 </blockquote>
@@ -148,9 +148,9 @@
 </tr>
 </tbody>
 </table>
-<p>Limits apply to each API key, not to each IP address or each endpoint.</p>
+<p>Limits apply to each account, not to each IP address or each endpoint.</p>
 <h2 id="rate-limit-headers">Rate limit headers</h2>
-<p>Every response includes headers that show where you stand. Keep a check on them to avoid hitting the limit.</p>
+<p>Every 200 and 429 response includes headers that show where you stand. Check them to avoid hitting the limit.</p>
 <table>
 <thead>
 <tr>
@@ -184,8 +184,8 @@
 </table>
 <h2 id="when-you-exceed-the-limit">When you exceed the limit</h2>
 <p>Send a request after your limit is used up, and the API returns a <code>429</code> response.</p>
-<pre class="highlight"><code class="language-bash">curl -i -X GET "https://api.muzicplayz.com/v3/playlist?limit=10" \
-  -H "Authorization: basauth[]" \
+<pre class="highlight"><code class="language-bash">curl -i -u YOUR_USERNAME:YOUR_PASSWORD \
+  "https://api.muzicplayz.com/v3/playlist?limit=10" \
   -H "Accept: application/json"</code></pre>
 <pre class="highlight"><code class="language-http">HTTP/1.1 429 Too Many Requests
 Content-Type: application/json
@@ -195,14 +195,12 @@ X-RateLimit-Remaining: 0
 X-RateLimit-Reset: 1767600030
 
 {
-  "error": "rate_limit_exceeded",
-  "message": "Too many requests. Retry after 30 seconds.",
-  "retry_after": 30
+  "errormsg": "Too many requests. Retry after 30 seconds."
 }</code></pre>
 <p>This response means: you may send 100 read requests per minute, you have used all 100, and you must wait 30 seconds.</p>
 <h2 id="what-to-do-when-you-get-a-429">What to do when you get a 429</h2>
 <ol>
-<li>Stop sending requests with that API key.</li>
+<li>Stop sending requests with that account.</li>
 <li>Read the <code>Retry-After</code> header and wait that many seconds.</li>
 <li>Send the request again.</li>
 <li>If you get another <code>429</code>, wait longer each time. This is called backoff.</li>
@@ -240,7 +238,7 @@ X-RateLimit-Reset: 1767600030
 <p>If <code>Retry-After</code> is present, always use its value instead of this table.</p>
 <h2 id="stay-under-the-limit">Stay under the limit</h2>
 <ul>
-<li>Cache responses that rarely change, such as a song's details.</li>
+<li>Cache responses that rarely change, such as a playlist's details.</li>
 <li>Check <code>X-RateLimit-Remaining</code> and slow down before it reaches 0.</li>
 <li>Spread requests over the time window instead of sending them all at once.</li>
 <li>Do not retry in a tight loop. It uses up your limit faster.</li>
